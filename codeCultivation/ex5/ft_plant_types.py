@@ -27,9 +27,10 @@ class Plant:
         else:
             self.age = new_age
 
+
 class Flower(Plant):
-    def __init__(self, name: str, height: float, age: int, color: str):
-        super().__init__(name, height, age)
+    def __init__(self, name: str, height: float, age: int, grow_rate: float, color: str, is_blooming: boolean):
+        super().__init__(name, height, age, grow_rate)
         self.color = color
         self.is_blooming = False
 
@@ -46,8 +47,8 @@ class Flower(Plant):
         print("Rose is blooming beautifully!")
 
 class Tree(Plant):
-    def __init__(self, name: str, height: float, age: int, trunk_diameter: float):
-        super().__init__(name, height, age)
+    def __init__(self, name: str, height: float, age: int, grow_rate: float, trunk_diameter: float):
+        super().__init__(name, height, age, grow_rate)
         self.trunk_diameter = trunk_diameter
 
     def show(self) -> None:
@@ -60,8 +61,8 @@ class Tree(Plant):
 
 
 class Vegetable(Plant):
-    def __init__(self, name: str, height: float, age: int, harvest_season: str, nutritional_value: int):
-        super().__init__(name, height, age)
+    def __init__(self, name: str, height: float, age: int, grow_rate: float, harvest_season: str, nutritional_value: int):
+        super().__init__(name, height, age, grow_rate)
         self.harvest_season = harvest_season
         self.nutritional_value = nutritional_value
 
@@ -73,14 +74,15 @@ class Vegetable(Plant):
         print(f"[make tomato grow and age for {days} days]")
         self.age += days
         self.nutritional_value = days
+        self.height += self.grow_rate
         super().show()
         print(f"Harvest season: {self.harvest_season}")
         print(f"Nutritional value: {self.nutritional_value}")
 
 if __name__ == "__main__":
-    rose = Flower("rose", 15.0, 10, "red")
-    oak = Tree("oak", 200.0, 365, 5.0)
-    tomato = Vegetable("tomato", 5.0, 10, "April", 0)
+    rose = Flower("rose", 15.0, 10, 1.2, "red", False)
+    oak = Tree("oak", 200.0, 365, 0.4, 5.0)
+    tomato = Vegetable("tomato", 5.0, 10, 42.0, "April", 0)
     print("=== Garden Plant Types ===")
     print("=== Flower")
     rose.show()
