@@ -128,7 +128,7 @@ class Seed(Flower):
         super().__init__(name, height, age, grow_rate, color, is_blooming)
         self.seed_count = 0
 
-    def produce_seeds(self, count=0) -> None:
+    def produce_seeds(self, count: int = 0) -> None:
         if self.is_blooming and count > 0:
             self.seed_count = count
 
