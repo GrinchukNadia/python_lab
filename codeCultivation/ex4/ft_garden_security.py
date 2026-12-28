@@ -23,13 +23,19 @@ class Plant:
 
     def set_height(self, new_height: float) -> None:
         if new_height < 0:
-            print(f"{self.name.capitalize()}: Error, height can’t be negative\nHeight update rejected")
+            print(
+                f"{self.name.capitalize()}: "
+                f"Error, height can’t be negative\nHeight update rejected"
+            )
         else:
             self._height = new_height
 
     def set_age(self, new_age: int) -> None:
         if new_age < 0:
-            print(f"{self.name.capitalize()}: Error, age can’t be negative\nAge update rejected")
+            print(
+                f"{self.name.capitalize()}: "
+                f"Error, age can’t be negative\nAge update rejected"
+            )
         else:
             self._days_old = new_age
 
