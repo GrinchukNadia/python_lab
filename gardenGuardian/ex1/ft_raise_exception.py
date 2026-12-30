@@ -8,8 +8,6 @@ def input_temperature(temp_str: str) -> int:
 
 
 def test_temperature() -> None:
-    print("=== Garden Temperature Checker ===\n")
-
     for temp_str in ("25", "abc", "100", "-50", "34rfb"):
         try:
             print(f"Input data is ’{temp_str}’")
@@ -22,8 +20,8 @@ def test_temperature() -> None:
         else:
             print(f"Temperature is now {num}°C\n")
 
-    print("All tests completed - program didn’t crash!")
-
 
 if __name__ == "__main__":
+    print("=== Garden Temperature Checker ===\n")
     test_temperature()
+    print("All tests completed - program didn’t crash!")
